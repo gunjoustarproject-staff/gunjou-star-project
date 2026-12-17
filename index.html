@@ -309,6 +309,7 @@ const GF={
   age:'entry.1045754561',
   like:'entry.714167894',
   job:'entry.62893640',
+  ct:'entry.310134850',
   contact:'entry.1019493092',
   consent:'entry.1566951149'
 };
@@ -348,7 +349,8 @@ $('send').onclick=async()=>{
     body.append(GF.age,$('age').value);
     body.append(GF.job,document.querySelector('input[name=job]:checked').value);
     body.append(GF.like,$('like').value.trim());
-    body.append(GF.contact,lab+'：'+$('contact').value.trim());
+    body.append(GF.ct,lab);
+    body.append(GF.contact,$('contact').value.trim());
     body.append(GF.consent,'同意します');
     await fetch(GF.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
     
